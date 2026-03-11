@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TreehouseSitters — Layout v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f5f0e8; --bg-dark: #ece6d8; --white: #ffffff;
+  --bark: #2d1f0e; --green: #3d6b4a; --green-l: #ebf4ee;
+  --green-m: #c2d9c8; --stone: #7a6f64; --ash: #c8bfb0;
+  --yellow: #f5e642;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+body { font-family: var(--sans); background: var(--bg); color: var(--bark); -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav { height: 56px; background: var(--bg); border-bottom: 1.5px solid var(--ash); display: flex; align-items: center; }
+.nav-in { max-width: 1080px; margin: 0 auto; width: 100%; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 16px; font-weight: 700; color: var(--bark); letter-spacing: -.02em; }
+.logo-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.nav-r { display: flex; align-items: center; gap: 4px; }
+.nav-txt { background: none; border: none; padding: 7px 14px; font-size: 14px; font-weight: 500; color: var(--stone); font-family: var(--sans); border-radius: 7px; }
+.nav-cta { background: var(--green); color: #fff; border: none; padding: 9px 20px; font-size: 14px; font-weight: 700; font-family: var(--sans); border-radius: 8px; letter-spacing: -.01em; }
+
+/* TRUST BAR */
+.tbar { background: var(--white); border-bottom: 1.5px solid var(--ash); padding: 11px 32px; }
+.tbar-in { max-width: 1080px; margin: 0 auto; display: flex; }
+.titem { flex: 1; text-align: center; padding: 3px 12px; border-right: 1px solid var(--ash); }
+.titem:last-child { border-right: none; }
+.tval { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--bark); display: block; margin-bottom: 1px; }
+.tlbl { font-size: 11px; color: var(--stone); }
+
+/* SECTIONS */
+.sec { padding: 80px 32px; }
+.sec-sm { padding: 52px 32px; }
+.s-dark { background: var(--bark); }
+.s-white { background: var(--white); }
+.s-warm { background: var(--bg-dark); }
+.s-sage { background: #e6efe7; }
+.inner { max-width: 1080px; margin: 0 auto; }
+.inner-md { max-width: 760px; margin: 0 auto; }
+.inner-sm { max-width: 560px; margin: 0 auto; }
+
+/* TYPE */
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; display: block; }
+.eyebrow-light { color: var(--green-m); }
+.display { font-family: var(--serif); font-size: 64px; font-weight: 700; line-height: 1.06; letter-spacing: -.03em; color: var(--bark); }
+.display em { font-style: italic; color: var(--green); }
+.display-white { color: #fff; }
+.headline { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.12; letter-spacing: -.025em; color: var(--bark); }
+.headline-white { color: #fff; }
+.h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; color: var(--bark); }
+.body-lg { font-size: 18px; color: var(--stone); line-height: 1.65; }
+.body { font-size: 15px; color: var(--stone); line-height: 1.65; }
+.hl { background: var(--yellow); padding: 1px 5px; border-radius: 3px; color: var(--bark); }
+
+/* HERO */
+.hero-chat { max-width: 520px; margin: 0 auto 44px; display: flex; background: var(--white); border: 2px solid var(--ash); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(45,31,14,.09); }
+.hero-input { flex: 1; border: none; outline: none; padding: 16px 20px; font-size: 15px; font-family: var(--sans); color: var(--stone); background: transparent; }
+.hero-send { background: var(--green); border: none; padding: 0 20px; margin: 6px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* HERO STEPS */
+.hero-steps { display: flex; max-width: 600px; margin: 0 auto; text-align: left; border-top: 1.5px solid var(--ash); padding-top: 28px; }
+.hero-step { flex: 1; padding: 0 24px; border-left: 1.5px solid var(--ash); }
+.hero-step:first-child { border-left: none; padding-left: 0; }
+.hs-num { font-family: var(--serif); font-size: 36px; font-weight: 700; color: var(--ash); line-height: 1; margin-bottom: 8px; }
+.hs-title { font-size: 13px; font-weight: 700; color: var(--bark); margin-bottom: 5px; line-height: 1.3; }
+.hs-body { font-size: 12px; color: var(--stone); line-height: 1.6; }
+
+/* PULLQUOTE */
+.pullquote { font-family: var(--serif); font-size: 28px; font-weight: 600; line-height: 1.45; color: var(--bark); letter-spacing: -.02em; }
+
+/* DARK STEPS */
+.steps { margin-top: 8px; }
+.step { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 52px 0; border-top: 1.5px solid rgba(255,255,255,.08); }
+.step:last-child { border-bottom: 1.5px solid rgba(255,255,255,.08); }
+.step.rev { direction: rtl; }
+.step.rev > * { direction: ltr; }
+.step-n { font-family: var(--serif); font-size: 88px; font-weight: 700; color: rgba(255,255,255,.07); line-height: .9; margin-bottom: -12px; }
+.step-t { font-family: var(--serif); font-size: 28px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 10px; }
+.step-b { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.7; }
+.step-img { border-radius: 16px; overflow: hidden; }
+
+/* IMAGE PLACEHOLDER */
+.img-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; width: 100%; }
+.img-ico { font-size: 26px; opacity: .35; }
+.img-lbl { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(45,31,14,.42); text-align: center; padding: 0 20px; }
+.img-dim { font-size: 10px; color: rgba(45,31,14,.28); text-align: center; }
+.img-lbl-light { color: rgba(255,255,255,.35); }
+.img-dim-light { color: rgba(255,255,255,.22); }
+
+/* SITTERS */
+.sitters { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 36px; }
+.s-card { background: var(--white); border-radius: 16px; border: 1.5px solid #e8e2d8; overflow: hidden; }
+.s-photo-bg { height: 220px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; }
+.s-initials { font-family: var(--serif); font-size: 40px; font-weight: 700; opacity: .2; color: var(--bark); }
+.s-body { padding: 15px 17px 18px; }
+.s-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.s-name { font-size: 15px; font-weight: 700; color: var(--bark); }
+.badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.bt { background: var(--green-l); color: #2a5236; }
+.bc { background: #fef3c7; color: #92400e; }
+.s-bio { font-size: 13px; color: var(--stone); line-height: 1.55; margin-bottom: 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.s-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+.stag { font-size: 11px; color: var(--stone); background: var(--bg); padding: 3px 8px; border-radius: 5px; }
+.s-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #f0ece4; }
+.s-rating { font-size: 12px; color: var(--stone); }
+.stars { color: #e8a020; }
+.s-price { font-size: 14px; font-weight: 700; color: var(--green); }
+
+/* ANGIE & PAUL */
+.ap-step { display: grid; grid-template-columns: 72px 1fr; gap: 22px; align-items: start; padding: 28px 0; border-top: 1.5px solid var(--ash); }
+.ap-step:last-of-type { border-bottom: 1.5px solid var(--ash); }
+.ap-n { font-family: var(--serif); font-size: 52px; font-weight: 700; color: var(--ash); line-height: 1; padding-top: 3px; }
+
+/* YES */
+.yes-list { margin-top: 30px; }
+.yes-item { display: flex; align-items: center; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--ash); font-size: 15px; color: var(--bark); font-weight: 500; }
+.yes-item:first-child { border-top: 1px solid var(--ash); }
+.yes-b { flex-shrink: 0; background: var(--green); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-left: auto; letter-spacing: .03em; }
+
+/* REVIEWS */
+.reviews { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 36px; }
+.review { padding: 28px; background: var(--white); border-radius: 14px; border: 1.5px solid #e8e2d8; }
+.r-stars { color: #e8a020; font-size: 14px; margin-bottom: 14px; }
+.r-text { font-size: 15px; color: var(--bark); line-height: 1.65; font-style: italic; margin-bottom: 18px; }
+.r-name { font-size: 13px; font-weight: 700; color: var(--bark); }
+.r-loc { font-size: 12px; color: var(--stone); }
+
+/* SAFETY */
+.safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.safety-items { display: flex; flex-direction: column; gap: 26px; }
+.safety-row { display: flex; gap: 15px; }
+.safety-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--green-l); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+.safety-t { font-size: 15px; font-weight: 700; color: var(--bark); margin-bottom: 3px; }
+.safety-b { font-size: 14px; color: var(--stone); line-height: 1.6; }
+.promise { background: var(--green); border-radius: 14px; padding: 28px 24px; color: #fff; margin-top: 8px; }
+.promise-h { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.promise-b { font-size: 14px; opacity: .8; line-height: 1.6; }
+.safety-img { border-radius: 18px; overflow: hidden; }
+
+/* LETTER */
+.letter { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.letter-body { font-size: 16px; color: var(--bark); line-height: 1.75; }
+.letter-body p { margin-bottom: 18px; }
+.sig-name { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--bark); margin-top: 28px; }
+.sig-role { font-size: 13px; color: var(--stone); margin-top: 3px; }
+.founder-img { border-radius: 16px; overflow: hidden; margin-bottom: 18px; }
+
+/* BECOME */
+.become-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.become-img { border-radius: 18px; overflow: hidden; }
+
+/* CTA BUTTONS */
+.cta-btns { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+.btn-white { background: #fff; color: var(--bark); border: none; padding: 14px 28px; font-size: 15px; font-weight: 700; border-radius: 9px; font-family: var(--sans); }
+.btn-ghost-white { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.3); padding: 13px 28px; font-size: 15px; font-weight: 600; border-radius: 9px; font-family: var(--sans); }
+.btn-bark { background: none; border: 2px solid var(--bark); border-radius: 9px; padding: 11px 22px; font-size: 14px; font-weight: 700; font-family: var(--sans); color: var(--bark); }
+.nav-cta-lg { background: var(--green); color: #fff; border: none; padding: 14px 32px; font-size: 16px; font-weight: 700; font-family: var(--sans); border-radius: 8px; margin-top: 44px; }
+
+/* FOOTER */
+footer { padding: 34px 32px; background: var(--bg); border-top: 1.5px solid var(--ash); }
+.foot-in { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+.foot-links { display: flex; gap: 22px; }
+.foot-link { font-size: 13px; color: var(--stone); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <div class="logo">
+      <div class="logo-mark">🌲</div>
+      TreehouseSitters
+    </div>
+    <div class="nav-r">
+      <button class="nav-txt">Browse sitters</button>
+      <button class="nav-txt">Sign in</button>
+      <button class="nav-cta">Start a conversation</button>
+    </div>
+  </div>
+</nav>
+
+<!-- TRUST BAR -->
+<div class="tbar">
+  <div class="tbar-in">
+    <div class="titem"><span class="tval">$28/hr flat</span><span class="tlbl">Simple, transparent</span></div>
+    <div class="titem"><span class="tval">Treehouse-trained</span><span class="tlbl">Every sitter</span></div>
+    <div class="titem"><span class="tval">6× Best of Westchester</span><span class="tlbl">And counting</span></div>
+    <div class="titem"><span class="tval">100% vetted</span><span class="tlbl">No exceptions</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="sec" style="text-align:center; padding-bottom:72px;">
+  <div style="max-width:680px; margin:0 auto;">
+    <span class="eyebrow" style="display:block;">From the Treehouse community</span>
+    <h1 class="display" style="margin-bottom:18px;">
+      The babysitter who <em>already knows</em> your kid.
+    </h1>
+    <p class="body-lg" style="margin:0 auto 36px; max-width:520px; text-align:center;">
+      Every sitter in our network comes from the Treehouse school community — vetted teachers, alumni, and parents who know your family. Not a platform. A neighborhood.
+    </p>
+    <div class="hero-chat">
+      <input class="hero-input" placeholder="What makes a good evening for your family?" />
+      <button class="hero-send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="hero-steps">
+      <div class="hero-step">
+        <div class="hs-num">1</div>
+        <div class="hs-title">Tell us about your child</div>
+        <div class="hs-body">Their favorite dinosaur. How they wind down. What makes a good evening.</div>
+      </div>
+      <div class="hero-step">
+        <div class="hs-num">2</div>
+        <div class="hs-title">Angie & Paul find your sitter</div>
+        <div class="hs-body">They know the whole Treehouse network and pick the right person.</div>
+      </div>
+      <div class="hero-step">
+        <div class="hs-num">3</div>
+        <div class="hs-title">Your sitter arrives ready</div>
+        <div class="hs-body">Not just on time — briefed, prepared, and genuinely excited.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULLQUOTE -->
+<section class="sec-sm s-warm">
+  <div class="inner-md">
+    <p class="pullquote">
+      Most babysitting apps connect you to a stranger with a profile.
+      <span class="hl">We connect you to someone your kid's teacher already trusts.</span>
+      There's a difference.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec s-dark">
+  <div class="inner">
+    <span class="eyebrow eyebrow-light">How it works</span>
+    <h2 class="headline headline-white">Three things happen when you book through Treehouse.</h2>
+    <p style="font-size:17px; color:rgba(255,255,255,.58); line-height:1.6; margin-top:8px;">Other platforms stop at availability. We handle the whole evening.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div>
+          <div class="step-n">01</div>
+          <div class="step-t">Before the sit — your sitter knows your kid</div>
+          <p class="step-b">You share what matters: their favorite book, how they fall asleep, what makes them nervous. Your sitter reads it before they arrive. Not a checklist — an actual briefing.</p>
+        </div>
+        <div class="step-img">
+          <div class="img-slot" style="background:#38302a; height:300px;">
+            <div class="img-ico">📷</div>
+            <div class="img-lbl img-lbl-light">Before the sit · preparation scene</div>
+            <div class="img-dim img-dim-light">440 × 300px · Landscape · Warm indoor</div>
+          </div>
+        </div>
+      </div>
+      <div class="step rev">
+        <div>
+          <div class="step-n">02</div>
+          <div class="step-t">During the sit — real activities, real connection</div>
+          <p class="step-b">No screens unless you want them. Our sitters come with ideas based on what you shared. The kind of evening where they actually want to go to bed.</p>
+        </div>
+        <div class="step-img">
+          <div class="img-slot" style="background:#38302a; height:300px;">
+            <div class="img-ico">📷</div>
+            <div class="img-lbl img-lbl-light">During the sit · sitter + child activity</div>
+            <div class="img-dim img-dim-light">440 × 300px · Landscape · Candid, joyful</div>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <div class="step-n">03</div>
+          <div class="step-t">After the sit — a note when you get home</div>
+          <p class="step-b">What they did. How bedtime went. Something funny that happened. Every sitter leaves a note. It's the thing that makes you say — okay, that was worth it.</p>
+        </div>
+        <div class="step-img">
+          <div class="img-slot" style="background:#38302a; height:300px;">
+            <div class="img-ico">📷</div>
+            <div class="img-lbl img-lbl-light">After · parent reading note, door behind</div>
+            <div class="img-dim img-dim-light">440 × 300px · Landscape · Quiet, warm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR SITTERS -->
+<section class="sec s-white">
+  <div class="inner">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="eyebrow">Our sitters</span>
+        <h2 class="headline">Vetted teachers and community members<br>from the Treehouse family.</h2>
+      </div>
+      <button class="btn-bark">Browse all 7 sitters →</button>
+    </div>
+    <div class="sitters">
+      <div class="s-card">
+        <div class="s-photo-bg" style="background:#e8e0d4;">
+          <div class="s-initials">DO</div>
+          <div style="font-size:9px; color:rgba(45,31,14,.28); letter-spacing:.06em; text-transform:uppercase;">400 × 220px portrait</div>
+        </div>
+        <div class="s-body">
+          <div class="s-top"><span class="s-name">Daniel Okafor</span><span class="badge bc">Community</span></div>
+          <p class="s-bio">I've been in the Treehouse community since my niece started at the school...</p>
+          <div class="s-tags"><span class="stag">Sleepy Hollow</span><span class="stag">Larchmont</span></div>
+          <div class="s-foot"><span class="s-rating"><span class="stars">★★★★★</span> (1)</span><span class="s-price">$28/hr</span></div>
+        </div>
+      </div>
+      <div class="s-card">
+        <div class="s-photo-bg" style="background:#dde8dd;">
+          <div class="s-initials">EV</div>
+          <div style="font-size:9px; color:rgba(45,31,14,.28); letter-spacing:.06em; text-transform:uppercase;">400 × 220px portrait</div>
+        </div>
+        <div class="s-body">
+          <div class="s-top"><span class="s-name">Elena Vasquez</span><span class="badge bt">Teacher</span></div>
+          <p class="s-bio">I spent three years in the Treehouse toddler room and I've...</p>
+          <div class="s-tags"><span class="stag">Larchmont</span><span class="stag">Sleepy Hollow</span></div>
+          <div class="s-foot"><span class="s-rating">New sitter</span><span class="s-price">$28/hr</span></div>
+        </div>
+      </div>
+      <div class="s-card">
+        <div class="s-photo-bg" style="background:#dde2e8;">
+          <div class="s-initials">JC</div>
+          <div style="font-size:9px; color:rgba(45,31,14,.28); letter-spacing:.06em; text-transform:uppercase;">400 × 220px portrait</div>
+        </div>
+        <div class="s-body">
+          <div class="s-top"><span class="s-name">Jamie Chen</span><span class="badge bt">Teacher</span></div>
+          <p class="s-bio">I've been a lead teacher in the Larchmont classroom for four...</p>
+          <div class="s-tags"><span class="stag">Larchmont</span><span class="stag">New Rochelle</span></div>
+          <div class="s-foot"><span class="s-rating">New sitter</span><span class="s-price">$28/hr</span></div>
+        </div>
+      </div>
+      <div class="s-card">
+        <div class="s-photo-bg" style="background:#e5dde8;">
+          <div class="s-initials">MR</div>
+          <div style="font-size:9px; color:rgba(45,31,14,.28); letter-spacing:.06em; text-transform:uppercase;">400 × 220px portrait</div>
+        </div>
+        <div class="s-body">
+          <div class="s-top"><span class="s-name">Marcus Reyes</span><span class="badge bt">Teacher</span></div>
+          <p class="s-bio">Kindergarten teacher at the Pelham campus going on three...</p>
+          <div class="s-tags"><span class="stag">Pelham</span><span class="stag">New Rochelle</span></div>
+          <div class="s-foot"><span class="s-rating">New sitter</span><span class="s-price">$28/hr</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEET ANGIE & PAUL -->
+<section class="sec s-warm">
+  <div class="inner-md">
+    <span class="eyebrow">How to book</span>
+    <h2 class="headline">Meet Angie and Paul.</h2>
+    <p class="body-lg" style="margin-top:12px; margin-bottom:40px; max-width:520px;">
+      They're our founders' kids — and the reason you book through a conversation, not a form. Two minutes and your sitter shows up already knowing what matters.
+    </p>
+    <div class="ap-step">
+      <div class="ap-n">01</div>
+      <div>
+        <h3 class="h3" style="margin-bottom:8px;">Tell Angie & Paul about your evening</h3>
+        <p class="body">When do you need someone? How many kids? Anything they should know? A short conversation — not a form. Angie and Paul figure out the rest.</p>
+      </div>
+    </div>
+    <div class="ap-step">
+      <div class="ap-n">02</div>
+      <div>
+        <h3 class="h3" style="margin-bottom:8px;">They find your match</h3>
+        <p class="body">No scrolling through profiles. They know every sitter in the network. They pick the right person based on your family, your neighborhood, your timing.</p>
+      </div>
+    </div>
+    <div class="ap-step">
+      <div class="ap-n">03</div>
+      <div>
+        <h3 class="h3" style="margin-bottom:8px;">Your sitter shows up ready</h3>
+        <p class="body">Confirmed, prepared, and briefed. They know your kid's name before they ring the doorbell. You head out the door feeling good.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:44px;">
+      <button class="nav-cta-lg">Start a conversation →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="sec s-white">
+  <div class="inner">
+    <div class="safety-grid">
+      <div>
+        <span class="eyebrow">Safety</span>
+        <h2 class="headline" style="margin-bottom:32px;">Safety you don't have to think about.</h2>
+        <div class="safety-items">
+          <div class="safety-row">
+            <div class="safety-ico">🌲</div>
+            <div><div class="safety-t">Real people, not profiles</div><div class="safety-b">Our sitters come from the Treehouse school community. Teachers, alumni, and parents. People we already know.</div></div>
+          </div>
+          <div class="safety-row">
+            <div class="safety-ico">🔒</div>
+            <div><div class="safety-t">Background checked, every one</div><div class="safety-b">Every sitter goes through identity verification and a personal review. No exceptions, no shortcuts.</div></div>
+          </div>
+          <div class="safety-row">
+            <div class="safety-ico">💳</div>
+            <div><div class="safety-t">Paid through the platform</div><div class="safety-b">Secure payments through Stripe. No cash, no awkward conversations after a long evening.</div></div>
+          </div>
+          <div class="promise">
+            <div class="promise-h">Our promise: we only send sitters we'd trust with our own kids.</div>
+            <div class="promise-b">That's the whole standard. No asterisks.</div>
+          </div>
+        </div>
+      </div>
+      <div class="safety-img">
+        <div class="img-slot" style="background:#d4ccbc; height:560px;">
+          <div class="img-ico">📷</div>
+          <div class="img-lbl">Safety — sitter + parent handoff at door</div>
+          <div class="img-dim">480 × 560px · Portrait · Warm, reassuring</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YES. -->
+<section class="sec-sm s-warm">
+  <div class="inner-md">
+    <span class="eyebrow">What's included</span>
+    <h2 class="headline">The answer is <span style="background:var(--yellow); padding:2px 8px; border-radius:4px;">yes.</span></h2>
+    <div class="yes-list">
+      <div class="yes-item"><span>Can I book for the same evening?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Will my sitter know what my kid likes?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Can I request the same sitter again?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Will I get an update after the sit?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Can I filter by neighborhood?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Is the $28/hr rate really all-in?</span><span class="yes-b">YES</span></div>
+      <div class="yes-item"><span>Can I book a Treehouse teacher specifically?</span><span class="yes-b">YES</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec s-white">
+  <div class="inner">
+    <span class="eyebrow">What families say</span>
+    <h2 class="headline">Real reviews from Westchester families.</h2>
+    <div class="reviews">
+      <div class="review">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"She already knew that Oliver is obsessed with trains. He didn't even ask for the iPad."</p>
+        <div class="r-name">— Sarah M.</div><div class="r-loc">Larchmont</div>
+      </div>
+      <div class="review">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"I came home to a note that said they built a fort and read three books. I almost cried."</p>
+        <div class="r-name">— Rachel T.</div><div class="r-loc">Pelham</div>
+      </div>
+      <div class="review">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"The first time we used Treehouse Sitters, my daughter asked when her sitter was coming back. That has never happened."</p>
+        <div class="r-name">— Jason P.</div><div class="r-loc">New Rochelle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER LETTER -->
+<section class="sec s-warm">
+  <div class="inner">
+    <div class="letter">
+      <div>
+        <span class="eyebrow">From the founders</span>
+        <div class="letter-body">
+          <p>When our kids — Angie and Paul — were small, we spent a lot of Friday evenings scrolling through profiles of people we'd never met, hoping one of them would work out.</p>
+          <p>We were part of the Treehouse community. We knew the teachers. We trusted them completely with our kids during the day. <strong>Why was finding someone for the evening so hard?</strong></p>
+          <p>That's why we built this. Not another platform. Just the Treehouse network, made easy to access. The same people you already trust — available when you need them.</p>
+          <p>We're honored to be in your corner.</p>
+        </div>
+        <div class="sig-name">The Treehouse Sitters Team</div>
+        <div class="sig-role">In collaboration with Care.com</div>
+      </div>
+      <div>
+        <div class="founder-img">
+          <div class="img-slot" style="background:#d8d0c2; height:320px;">
+            <div class="img-ico">📷</div>
+            <div class="img-lbl">Founders — Angie & Paul with parents, candid home photo</div>
+            <div class="img-dim">400 × 320px · Landscape · Warm, personal, not posed</div>
+          </div>
+        </div>
+        <p style="font-size:13px; color:var(--stone); line-height:1.65;">
+          <strong style="color:var(--bark);">Angie and Paul</strong> are the real test. Every feature we build has to make sense to a 7-year-old asking "so who's coming tonight?"
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BECOME A SITTER -->
+<section class="sec s-sage">
+  <div class="inner">
+    <div class="become-grid">
+      <div>
+        <span class="eyebrow">For sitters</span>
+        <h2 class="headline" style="font-size:34px;">Love working with kids? We're looking for great sitters.</h2>
+        <p class="body-lg" style="margin-top:14px; margin-bottom:28px; font-size:16px; max-width:440px;">
+          Join the Treehouse community. Flexible hours, $28/hr, and families who actually value your time. Priority given to current and former Treehouse teachers.
+        </p>
+        <button class="btn-bark">Apply to join →</button>
+      </div>
+      <div class="become-img">
+        <div class="img-slot" style="background:#ccd8cc; height:340px;">
+          <div class="img-ico">📷</div>
+          <div class="img-lbl">Sitter lifestyle — smiling, natural, with kids or outdoors</div>
+          <div class="img-dim">480 × 340px · Landscape · Confident, warm, real</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DARK CTA -->
+<section class="sec s-dark" style="padding:88px 32px;">
+  <div class="inner-sm" style="text-align:center;">
+    <h2 class="display display-white" style="font-size:52px;">Because every hour with your child counts.</h2>
+    <p style="font-size:17px; color:rgba(255,255,255,.58); line-height:1.65; margin-top:18px;">
+      Built with input from parents, teachers, and yes — actual kids. The best way to design great care is to listen to everyone involved.
+    </p>
+    <div class="cta-btns">
+      <button class="btn-white">Find Your Sitter →</button>
+      <button class="btn-ghost-white">Become a sitter</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="logo" style="margin-bottom:4px;">
+        <div class="logo-mark" style="width:22px; height:22px; font-size:11px;">🌲</div>
+        TreehouseSitters
+      </div>
+      <div style="font-size:12px; color:var(--stone);">In collaboration with Care.com</div>
+    </div>
+    <div class="foot-links">
+      <span class="foot-link">Browse sitters</span>
+      <span class="foot-link">Become a sitter</span>
+      <span class="foot-link">How it works</span>
+      <span class="foot-link">About</span>
+      <span class="foot-link">Safety</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
